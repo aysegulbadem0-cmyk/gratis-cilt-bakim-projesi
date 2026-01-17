@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gratis Cilt Bakım Ürünleri</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="header">
+    <h1>Gratis Cilt Bakım Ürünleri</h1>
+    <p>5 kategori • 15 ürün • Marka & fiyat karşılaştırması</p>
+  </header>
+
+  <main class="container">
+
+    <!-- Kontroller -->
+    <section class="controls card">
+      <div class="row">
+        <div>
+          <label for="kategoriSec">Kategori</label>
+          <select id="kategoriSec">
+            <option value="Hepsi">Hepsi</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="sirala">Sıralama</label>
+          <select id="sirala">
+            <option value="varsayilan">Varsayılan</option>
+            <option value="fiyatArtan">Fiyat (Artan)</option>
+            <option value="fiyatAzalan">Fiyat (Azalan)</option>
+            <option value="markaAZ">Marka (A-Z)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="arama">Arama</label>
+          <input id="arama" type="text" placeholder="Ürün/marka ara..." />
+        </div>
+      </div>
+<div class="viewToggle">
+  <button id="btnTablo" class="viewBtn active" type="button">Tablo</button>
+  <button id="btnKart" class="viewBtn" type="button">Kart</button>
+</div>
+      <div id="istatistik" class="stats"></div>
+    </section>
+
+    <!-- İçerik -->
+    <section class="grid">
+      <div class="card">
+        <h2>Ürün Tablosu</h2>
+        <div id="kartListe" class="kartGrid" style="display:none;"></div>
+
+        <div class="tableWrap">
+          <table id="urunTablo">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Resim</th>
+                <th>Ürün</th>
+                <th>Marka</th>
+                <th>Kategori</th>
+                <th class="right">Fiyat (TL)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- JS dolduracak -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Kategori Özetleri</h2>
+        <div id="kategoriOzet" class="ozet"></div>
+      </div>
+    </section>
+
+    <!-- Rapor -->
+    <section class="card">
+      <h2>Rapor (Kısa Açıklama)</h2>
+      <p class="rapor">
+        Bu çalışmada Gratis cilt bakım bölümünden seçilen ürünler; <strong>kategori</strong>, <strong>marka</strong> ve
+        <strong>fiyat</strong> alanlarıyla modellenmiştir. Veriler JavaScript içinde dizi/nesne yapısında tutulmuş,
+        filtreleme (kategori), arama ve fiyat/marka sıralama işlemleri uygulanmıştır. Sonuçlar HTML üzerinde dinamik olarak
+        tablo halinde gösterilmiş, her kategori için minimum–maksimum fiyat ve ortalama fiyat değerleri hesaplanarak raporlanmıştır.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <small>© Ödev Demo — Veri yapısı: kategori, marka, ürün, fiyat</small>
+  </footer>
+
+  <script src="script.js"></script>
+  <!-- Modal (resim büyütme) -->
+<div id="modal" class="modal" aria-hidden="true">
+  <div class="modalContent">
+    <button id="modalKapat" class="modalClose" aria-label="Kapat">✕</button>
+    <img id="modalImg" alt="Ürün görseli" />
+    <div id="modalTitle" class="modalTitle"></div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,450 @@
+:root {
+  --gratis-mor: #7B2CBF;
+  --gratis-mor-acik: #9D4EDD;
+  --gratis-sari: #FFD166;
+  --bg-acik: #F8F9FB;
+  --beyaz: #FFFFFF;
+  --metin: #1F2937;
+}
+
+/* ====== Temiz, açık tema (website görünümü) ====== */
+:root{
+  --bg: #f6f7fb;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e5e7eb;
+  --shadow: 0 10px 30px rgba(15, 23, 42, .08);
+  --accent: #2563eb;
+  --accent-2: #22c55e;
+  --radius: 18px;
+}
+
+*{ box-sizing: border-box; }
+html,body{ margin:0; padding:0; }
+body{
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  background: radial-gradient(1200px 600px at 15% 0%, #eef2ff 0%, transparent 55%),
+              radial-gradient(1000px 600px at 85% 10%, #ecfeff 0%, transparent 55%),
+              var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.container{
+  width: min(1100px, 92vw);
+  margin: 28px auto 60px;
+}
+
+.header{
+  width: min(1100px, 92vw);
+  margin: 28px auto 0;
+  padding: 26px 26px 18px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.header h1{
+  margin: 0 0 6px;
+  font-size: 34px;
+  letter-spacing: -0.6px;
+}
+.header p{
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.card{
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px;
+}
+
+.controls{
+  margin-top: 18px;
+}
+
+.row{
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.4fr;
+  gap: 14px;
+  align-items: end;
+}
+
+label{
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 6px;
+}
+
+select, input{
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  outline: none;
+  background: #fff;
+  color: var(--text);
+}
+select:focus, input:focus{
+  border-color: rgba(37, 99, 235, .5);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, .12);
+}
+
+.stats{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.badge{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.grid{
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+h2{
+  margin: 0 0 12px;
+  font-size: 22px;
+  letter-spacing: -0.3px;
+}
+
+.tableWrap{
+  overflow-x: auto;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+}
+
+table{
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+  background: #fff;
+}
+
+thead th{
+  text-align: left;
+  font-size: 13px;
+  color: var(--muted);
+  background: #f8fafc;
+  border-bottom: 1px solid var(--border);
+  padding: 12px 12px;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+tbody td{
+  padding: 12px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+tbody tr:hover{
+  background: #f8fafc;
+}
+
+.right{ text-align: right; }
+
+.urun-resim{
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+  border: 1px solid var(--border);
+  background: #fff;
+}
+
+/* Kategori özetleri */
+.ozet{
+  display: grid;
+  gap: 12px;
+}
+.ozetItem{
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  background: linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
+}
+.ozetItem h3{
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+.ozetItem .badge{
+  margin: 4px 6px 0 0;
+}
+
+/* Rapor */
+.rapor{
+  margin: 0;
+  color: var(--text);
+}
+.rapor strong{ color: var(--accent); }
+
+.footer{
+  width: min(1100px, 92vw);
+  margin: 16px auto 40px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 900px){
+  .grid{ grid-template-columns: 1fr; }
+  .row{ grid-template-columns: 1fr; }
+  table{ min-width: 640px; }
+}
+/* Modal */
+.modal{
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, .55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 9999;
+}
+.modal.isOpen{ display: flex; }
+
+.modalContent{
+  width: min(720px, 95vw);
+  background: #fff;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 60px rgba(0,0,0,.25);
+  padding: 14px;
+  position: relative;
+}
+.modalContent img{
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: #fff;
+}
+.modalTitle{
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.modalClose{
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #fff;
+  cursor: pointer;
+}
+.modalClose:hover{ border-color: rgba(37, 99, 235, .45); }
+.tag{
+  display:inline-flex;
+  align-items:center;
+  padding:6px 10px;
+  font-size:12px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:#fff;
+  margin-left:10px;
+}
+.tag.cheap{
+  border-color: rgba(34,197,94,.35);
+  background: rgba(34,197,94,.10);
+}
+.tag.expensive{
+  border-color: rgba(239,68,68,.35);
+  background: rgba(239,68,68,.10);
+}
+/* Görünüm toggle */
+.viewToggle{
+  display:flex;
+  gap:10px;
+  margin-top:14px;
+}
+.viewBtn{
+  padding:10px 14px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:#fff;
+  cursor:pointer;
+  font-size:13px;
+}
+.viewBtn.active{
+  border-color: rgba(37, 99, 235, .45);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, .12);
+}
+
+/* Kart görünümü */
+.kartGrid{
+  display:grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap:14px;
+}
+.kart{
+  border:1px solid var(--border);
+  border-radius:16px;
+  background: linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
+  padding:14px;
+  box-shadow: 0 8px 22px rgba(15,23,42,.06);
+  cursor:pointer;
+}
+.kartTop{
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+.kartImg{
+  width:62px;
+  height:62px;
+  border-radius:14px;
+  object-fit:cover;
+  border:1px solid var(--border);
+  background:#fff;
+}
+.kartBaslik{
+  margin:0;
+  font-size:15px;
+  line-height:1.2;
+}
+.kartAlt{
+  margin-top:10px;
+  display:grid;
+  gap:6px;
+  color: var(--muted);
+  font-size:13px;
+}
+.kartFiyat{
+  margin-top:10px;
+  display:flex;
+  justify-content: space-between;
+  align-items:center;
+}
+.kartFiyat strong{
+  color: var(--text);
+  font-size:15px;
+}
+.kartKapsul{
+  display:inline-flex;
+  padding:6px 10px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:#fff;
+  font-size:12px;
+  color: var(--muted);
+}
+
+/* Responsive */
+@media (max-width: 980px){
+  .kartGrid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px){
+  .kartGrid{ grid-template-columns: 1fr; }
+}
+body {
+  background: linear-gradient(180deg, #f3e8ff, #ffffff);
+  color: var(--metin);
+}
+.header {
+  background: linear-gradient(
+    135deg,
+    var(--gratis-mor),
+    var(--gratis-mor-acik)
+  );
+  color: white;
+}
+
+.header h1 {
+  color: white;
+}
+
+.header p {
+  color: #f5e9ff;
+}
+.view-btn {
+  border: 2px solid var(--gratis-mor);
+  color: var(--gratis-mor);
+  background: white;
+}
+
+.view-btn.active {
+  background: var(--gratis-mor);
+  color: white;
+}
+
+.view-btn:hover {
+  background: var(--gratis-mor-acik);
+  color: white;
+}
+.price,
+td.right {
+  color: var(--gratis-mor);
+  font-weight: 700;
+}
+.tag.cheap {
+  background: #E6FAEF;
+  color: #0F766E;
+  border: 1px solid #99F6E4;
+}
+
+.tag.expensive {
+  background: #FFF1F2;
+  color: #9F1239;
+  border: 1px solid #FDA4AF;
+}
+.card,
+.card-item {
+  background: var(--beyaz);
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(123,44,191,0.08);
+}
+
+.ozet {
+  border-left: 5px solid var(--gratis-mor);
+}
+
+.badge {
+  background: #F3E8FF;
+  color: var(--gratis-mor);
+  border: 1px solid #E9D5FF;
+}
+.highlight {
+  background: #FFD166;
+  color: #3A0CA3;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+/* Kart hover efekti – buton hissi */
+.card-item {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border 0.2s ease;
+}
+
+.card-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(123, 44, 191, 0.25);
+  border: 2px solid #7B2CBF; /* Gratis moru */
+}
